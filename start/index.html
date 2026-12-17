@@ -32,22 +32,23 @@ h2:focus{outline:none}
 .sp-intro .sp-mono{font-size:13px}
 .sp-intro h1{font-weight:900;font-size:clamp(44px,6vw,84px);line-height:0.95;letter-spacing:-0.035em}
 .sp-intro p:last-child{font-size:19px;line-height:1.55;max-width:520px}
-.sp-card{box-sizing:border-box;background:#133F3D;border:1.5px solid rgba(243,233,210,0.22);border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:28px}
+.sp-card{box-sizing:border-box;background:#FFFFFF;color:#0E3B3A;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:28px}
 .sp-fields{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
 .sp-field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .sp-wide{grid-column:1/-1}
 .sp-field label{font-weight:600;font-size:16px;line-height:1.4}
-.sp-opt{font-weight:400;color:rgba(243,233,210,0.7)}
-.sp-field input,.sp-field textarea{box-sizing:border-box;width:100%;min-height:52px;padding:0 18px;border-radius:16px;border:1.5px solid rgba(243,233,210,0.45);background:#0E3B3A;color:#F3E9D2;font-size:17px}
+.sp-opt{font-weight:400;color:#3D5250}
+.sp-field input,.sp-field textarea{box-sizing:border-box;width:100%;min-height:52px;padding:0 18px;border-radius:16px;border:1.5px solid #7C8E8B;background:#F3EFE7;color:#0E3B3A;font-size:17px}
 .sp-field textarea{padding:14px 18px;min-height:140px;line-height:1.5;resize:vertical;display:block}
-.sp-field [aria-invalid=true]{border-color:#F0B034}
-input::placeholder{color:rgba(243,233,210,0.6);opacity:1}
-.sp-err{font-size:16px;line-height:1.45;color:#F0B034}
-.sp-send{align-self:flex-start;min-height:56px;padding:0 32px;font-size:18px;border:none;border-radius:999px;background:#F0B034;color:#0E3B3A;font-weight:600;cursor:pointer}
-.sp-send:focus-visible{outline-color:#F3E9D2}
+.sp-field [aria-invalid=true]{border-color:#B3261E}
+.sp-card :focus-visible{outline-color:#0E3B3A}
+input::placeholder{color:#5B6C69;opacity:1}
+.sp-err{font-size:16px;line-height:1.45;color:#B3261E}
+.sp-send{align-self:flex-start;min-height:56px;padding:0 32px;font-size:18px;border:none;border-radius:999px;background:#EF6E63;color:#082625;font-weight:600;cursor:pointer}
+.sp-send:hover{background:#F28379}
 .sp-send[aria-disabled=true]{opacity:0.7;cursor:progress}
 .sp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.sp-sent{background:#F3E9D2;color:#0E3B3A;border:none;padding:44px;gap:16px}
+.sp-sent{background:#F3E9D2;padding:44px;gap:16px}
 .sp-sent .sp-mono{font-size:12px;color:#3D5250}
 .sp-sent h2{font-weight:900;font-size:48px;line-height:1;letter-spacing:-0.03em;overflow-wrap:anywhere}
 .sp-sent h2 span{color:#C98A0E}
