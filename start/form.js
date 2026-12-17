@@ -9,8 +9,11 @@ new URLSearchParams(location.search).forEach((v, k) => { if (/^(utm_\w+|gclid|fb
 const pageUrl = location.href, referrer = document.referrer;
 
 const checks = {
+  business: v => (v ? '' : 'Please enter your business name.'),
   name: v => (v ? '' : 'Please enter your name.'),
-  email: v => (/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/.test(v) ? '' : 'Please enter a valid email so we can reply.')
+  phone: v => (v.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a valid phone number.'),
+  email: v => (/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/.test(v) ? '' : 'Please enter a valid email so we can reply.'),
+  website: v => (/^\S+\.\S{2,}$/.test(v) ? '' : 'Please enter your website, like yourcompany.com.')
 };
 function check(id) {
   const field = form.elements[id], message = checks[id](field.value.trim()), note = document.getElementById(id + '-err');

@@ -32,11 +32,16 @@ module.exports = async (req, res) => {
   const name = line(b.name, 120);
   if (!name) return res.status(400).json({ error: 'A name is required' });
   const business = line(b.business, 160);
+  if (!business) return res.status(400).json({ error: 'A business name is required' });
+  const phone = line(b.phone, 40);
+  if (phone.replace(/\D/g, '').length < 7) return res.status(400).json({ error: 'A valid phone number is required' });
+  const website = line(b.website, 300);
+  if (!/^\S+\.\S{2,}$/.test(website)) return res.status(400).json({ error: 'A valid website is required' });
   const campaign = Object.entries(b.attribution && typeof b.attribution === 'object' ? b.attribution : {}).slice(0, 12)
     .map(([k, v]) => [line(k, 40), line(v, 300)]);
 
   const sections = [
-    ['Contact', [['Business name', business], ['Name', name], ['Phone number', line(b.phone, 40)], ['Email address', email], ['Website', line(b.website, 300)]]],
+    ['Contact', [['Business name', business], ['Name', name], ['Phone number', phone], ['Email address', email], ['Website', website]]],
     ['Comments', [['', text(b.comments, 4000)]]],
     ['Where they came from', [['Page', line(b.pageUrl, 1000)], ['Referrer', line(b.referrer, 1000)], ...campaign]]
   ].map(([title, rows]) => [title, rows.filter(r => r[1])]).filter(x => x[1].length);
@@ -54,7 +59,7 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: TO, reply_to: email, subject: 'New message from ' + name + (business ? ' at ' + business : ''), text: plain, html }),
+      body: JSON.stringify({ from: FROM, to: TO, reply_to: email, subject: 'New message from ' + name + ' at ' + business, text: plain, html }),
       signal: AbortSignal.timeout(9000)
     });
     if (!r.ok) {

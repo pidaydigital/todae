@@ -89,8 +89,9 @@ input::placeholder{color:#5B6C69;opacity:1}
 <form class="sp-card" id="contact" novalidate>
 <div class="sp-fields">
 <div class="sp-field">
-<label for="business">Business name <span class="sp-opt">(optional)</span></label>
-<input id="business" name="business" type="text" autocomplete="organization" maxlength="160">
+<label for="business">Business name</label>
+<input id="business" name="business" type="text" autocomplete="organization" maxlength="160" required aria-describedby="business-err">
+<p class="sp-err" id="business-err" hidden></p>
 </div>
 <div class="sp-field">
 <label for="name">Your name</label>
@@ -98,8 +99,9 @@ input::placeholder{color:#5B6C69;opacity:1}
 <p class="sp-err" id="name-err" hidden></p>
 </div>
 <div class="sp-field">
-<label for="phone">Phone number <span class="sp-opt">(optional)</span></label>
-<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+<label for="phone">Phone number</label>
+<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required aria-describedby="phone-err">
+<p class="sp-err" id="phone-err" hidden></p>
 </div>
 <div class="sp-field">
 <label for="email">Email address</label>
@@ -107,8 +109,9 @@ input::placeholder{color:#5B6C69;opacity:1}
 <p class="sp-err" id="email-err" hidden></p>
 </div>
 <div class="sp-field sp-wide">
-<label for="website">Website URL <span class="sp-opt">(optional)</span></label>
-<input id="website" name="website" type="text" autocomplete="url" maxlength="300" placeholder="yourcompany.com" inputmode="url" autocapitalize="none" spellcheck="false">
+<label for="website">Website URL</label>
+<input id="website" name="website" type="text" autocomplete="url" maxlength="300" placeholder="yourcompany.com" inputmode="url" autocapitalize="none" spellcheck="false" required aria-describedby="website-err">
+<p class="sp-err" id="website-err" hidden></p>
 </div>
 <div class="sp-field sp-wide">
 <label for="comments">Comments <span class="sp-opt">(optional)</span></label>
