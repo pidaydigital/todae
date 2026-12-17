@@ -16,6 +16,22 @@
 body{margin:0;background:#0E3B3A}
 a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 .td-mob{display:none!important}
+.td-btn{display:inline-block;background:#0E3B3A;color:#F3E9D2;font-weight:600;font-size:19px;line-height:1;padding:20px 32px;border-radius:999px}
+.td-btn:focus-visible{outline:3px solid #0E3B3A;outline-offset:4px}
+.td-strip{max-width:1280px;margin:0 auto;padding:36px 40px 44px;display:flex;flex-direction:column;gap:28px}
+.td-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.td-logos li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-0.02em;white-space:nowrap;opacity:0.7}
+.td-logos svg{flex:none}
+.td-case,.td-case:hover{color:#F3E9D2}
+.td-case{background:#0E3B3A;border-radius:24px;padding:56px;display:flex;flex-wrap:wrap;gap:40px 64px}
+.td-case:focus-visible{outline:3px solid #0E3B3A;outline-offset:4px}
+.td-case-main{flex:2 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.td-case-go{font-weight:600;font-size:18px;color:#F0B034}
+.td-case:hover .td-case-go{text-decoration:underline;text-underline-offset:5px}
+.td-case-nums{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.td-case-nums>span{border-top:2px solid #F0B034;padding-top:18px;font-size:16px;line-height:1.45}
+.td-case-nums strong{display:block;margin-bottom:6px;font-weight:900;font-size:40px;line-height:1;letter-spacing:-0.03em}
+@media (max-width:1100px){.td-logos{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
 .td-desk{display:none!important}
 .td-mob{display:flex!important}
@@ -26,6 +42,11 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 .td-tag{margin-left:auto!important;margin-right:-0.32em!important}
 .td-apph{flex-wrap:nowrap!important;gap:16px!important}
 .td-swirl{width:84px!important;height:84px!important}
+.td-work{padding-top:0!important}
+.td-strip{padding:28px 22px 36px}
+.td-logos{grid-template-columns:1fr 1fr}
+.td-case{padding:32px 24px}
+.td-case-main,.td-case-nums{flex-basis:100%}
 }
 </style>
 </head>
@@ -68,6 +89,22 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 <path d="M0 138.9 L6 144.2 L12 149.3 L18 154.2 L24 159.0 L30 163.5 L36 167.7 L42 171.6 L48 175.3 L54 178.6 L60 181.5 L66 184.0 L72 186.2 L78 187.9 L84 189.2 L90 190.1 L96 190.6 L102 190.7 L108 190.3 L114 189.5 L120 188.4 L126 186.8 L132 184.9 L138 182.6 L144 180.0 L150 177.2 L156 174.0 L162 170.6 L168 166.9 L174 163.1 L180 159.1 L186 155.0 L192 150.9 L198 146.6 L204 142.4 L210 138.1 L216 133.9 L222 129.8 L228 125.7 L234 121.8 L240 118.1 L246 114.5 L252 111.1 L258 108.0 L264 105.1 L270 102.4 L276 100.0 L282 97.9 L288 96.0 L294 94.4 L300 93.1 L306 92.1 L312 91.3 L318 90.9 L324 90.6 L330 90.6 L336 90.9 L342 91.3 L348 91.9 L354 92.8 L360 93.7 L366 94.9 L372 96.1 L378 97.4 L384 98.8 L390 100.3 L396 101.7 L402 103.2 L408 104.7 L414 106.1 L420 107.5 L426 108.8 L432 110.0 L438 111.2 L444 112.2 L450 113.1 L456 113.8 L462 114.5 L468 114.9 L474 115.3 L480 115.5 L486 115.5 L492 115.4 L498 115.1 L504 114.7 L510 114.2 L516 113.5 L522 112.7 L528 111.8 L534 110.9 L540 109.8 L546 108.7 L552 107.5 L558 106.3 L564 105.1 L570 103.8 L576 102.6 L582 101.4 L588 100.2 L594 99.0 L600 97.9 L606 96.8 L612 95.9 L618 95.0 L624 94.2 L630 93.5 L636 92.9 L642 92.4 L648 92.0 L654 91.7 L660 91.5 L666 91.5 L672 91.5 L678 91.7 L684 91.9 L690 92.3 L696 92.7 L702 93.2 L708 93.8 L714 94.5 L720 95.3 L726 96.0 L732 96.9 L738 97.8 L744 98.7 L750 99.6 L756 100.5 L762 101.5 L768 102.4 L774 103.4 L780 104.3 L786 105.2 L792 106.1 L798 106.9 L804 107.7 L810 108.5 L816 109.2 L822 109.9 L828 110.6 L834 111.2 L840 111.7 L846 112.2 L852 112.7 L858 113.1 L864 113.5 L870 113.9 L876 114.2 L882 114.5 L888 114.7 L894 114.9 L900 115.1 L906 115.3 L912 115.5 L918 115.6 L924 115.7 L930 115.8 L936 115.9 L942 116.0 L948 116.1 L954 116.1 L960 116.2 L966 116.2 L972 116.2 L978 116.2 L984 116.2 L990 116.2 L996 116.2 L1002 116.1 L1008 116.0 L1014 115.9 L1020 115.8 L1026 115.6 L1032 115.4 L1038 115.2 L1044 114.9 L1050 114.6 L1056 114.3 L1062 113.9 L1068 113.5 L1074 113.0 L1080 112.5 L1086 111.9 L1092 111.4 L1098 110.7 L1104 110.1 L1110 109.4 L1116 108.7 L1122 108.0 L1128 107.2 L1134 106.5 L1140 105.7 L1146 104.9 L1152 104.2 L1158 103.5 L1164 102.7 L1170 102.0 L1176 101.4 L1182 100.8 L1188 100.2 L1194 99.7 L1200 99.2 L1206 98.8 L1212 98.5 L1218 98.2 L1224 98.0 L1230 97.9 L1236 97.9 L1242 97.9 L1248 98.0 L1254 98.2 L1260 98.5 L1266 98.9 L1272 99.3 L1278 99.8 L1284 100.3 L1290 100.9 L1296 101.6 L1302 102.2 L1308 102.9 L1314 103.7 L1320 104.4 L1326 105.1 L1332 105.8 L1338 106.5 L1344 107.2 L1350 107.8 L1356 108.3 L1362 108.8 L1368 109.3 L1374 109.6 L1380 109.9 L1386 110.0 L1392 110.1 L1398 110.0 L1404 109.8 L1410 109.5 L1416 109.1 L1422 108.6 L1428 108.0 L1434 107.3 L1440 106.4" fill="none" stroke="#E5AD37" stroke-opacity="0.82" stroke-width="1.25" stroke-linecap="round"></path>
 <path d="M0 110.0 L6 115.8 L12 121.7 L18 127.5 L24 133.4 L30 139.2 L36 144.8 L42 150.4 L48 155.7 L54 160.9 L60 165.7 L66 170.3 L72 174.6 L78 178.5 L84 182.1 L90 185.3 L96 188.0 L102 190.3 L108 192.2 L114 193.6 L120 194.5 L126 195.0 L132 195.0 L138 194.6 L144 193.7 L150 192.4 L156 190.7 L162 188.6 L168 186.1 L174 183.2 L180 180.0 L186 176.5 L192 172.8 L198 168.8 L204 164.7 L210 160.4 L216 155.9 L222 151.4 L228 146.8 L234 142.2 L240 137.7 L246 133.1 L252 128.7 L258 124.4 L264 120.2 L270 116.2 L276 112.4 L282 108.8 L288 105.5 L294 102.4 L300 99.6 L306 97.1 L312 94.9 L318 92.9 L324 91.3 L330 89.9 L336 88.9 L342 88.1 L348 87.6 L354 87.4 L360 87.4 L366 87.7 L372 88.2 L378 88.9 L384 89.8 L390 90.8 L396 92.0 L402 93.3 L408 94.7 L414 96.1 L420 97.6 L426 99.1 L432 100.7 L438 102.2 L444 103.6 L450 105.0 L456 106.4 L462 107.6 L468 108.8 L474 109.8 L480 110.8 L486 111.5 L492 112.2 L498 112.7 L504 113.1 L510 113.3 L516 113.3 L522 113.3 L528 113.1 L534 112.7 L540 112.3 L546 111.7 L552 111.0 L558 110.3 L564 109.4 L570 108.5 L576 107.6 L582 106.6 L588 105.5 L594 104.5 L600 103.4 L606 102.4 L612 101.4 L618 100.4 L624 99.5 L630 98.6 L636 97.8 L642 97.0 L648 96.4 L654 95.8 L660 95.3 L666 94.9 L672 94.6 L678 94.4 L684 94.3 L690 94.3 L696 94.4 L702 94.6 L708 94.9 L714 95.2 L720 95.7 L726 96.2 L732 96.7 L738 97.3 L744 98.0 L750 98.7 L756 99.5 L762 100.3 L768 101.1 L774 101.9 L780 102.7 L786 103.5 L792 104.3 L798 105.1 L804 105.9 L810 106.6 L816 107.4 L822 108.1 L828 108.8 L834 109.4 L840 110.0 L846 110.6 L852 111.1 L858 111.6 L864 112.1 L870 112.5 L876 112.9 L882 113.3 L888 113.6 L894 113.9 L900 114.2 L906 114.4 L912 114.7 L918 114.9 L924 115.1 L930 115.3 L936 115.5 L942 115.6 L948 115.8 L954 115.9 L960 116.1 L966 116.2 L972 116.3 L978 116.4 L984 116.5 L990 116.6 L996 116.6 L1002 116.7 L1008 116.7 L1014 116.7 L1020 116.6 L1026 116.6 L1032 116.5 L1038 116.3 L1044 116.2 L1050 115.9 L1056 115.7 L1062 115.4 L1068 115.0 L1074 114.6 L1080 114.2 L1086 113.7 L1092 113.1 L1098 112.5 L1104 111.9 L1110 111.2 L1116 110.5 L1122 109.7 L1128 109.0 L1134 108.1 L1140 107.3 L1146 106.5 L1152 105.6 L1158 104.7 L1164 103.9 L1170 103.0 L1176 102.2 L1182 101.4 L1188 100.6 L1194 99.9 L1200 99.2 L1206 98.6 L1212 98.0 L1218 97.5 L1224 97.1 L1230 96.7 L1236 96.5 L1242 96.3 L1248 96.2 L1254 96.2 L1260 96.2 L1266 96.4 L1272 96.7 L1278 97.0 L1284 97.4 L1290 97.9 L1296 98.4 L1302 99.1 L1308 99.8 L1314 100.5 L1320 101.2 L1326 102.0 L1332 102.8 L1338 103.7 L1344 104.5 L1350 105.3 L1356 106.1 L1362 106.8 L1368 107.5 L1374 108.1 L1380 108.7 L1386 109.2 L1392 109.6 L1398 109.9 L1404 110.1 L1410 110.2 L1416 110.2 L1422 110.1 L1428 109.9 L1434 109.5 L1440 109.0" fill="none" stroke="#F0B034" stroke-opacity="1" stroke-width="3" stroke-linecap="round"></path>
 </svg>
+</div>
+</section>
+
+<section aria-labelledby="clients-h" style="border-top: 1px solid rgba(243,233,210,0.2)">
+<div class="td-strip">
+<h2 id="clients-h" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; line-height: 1.7; letter-spacing: 0.32em; color: #F0B034">WHO WE WORK WITH</h2>
+<!-- TODO: PLACEHOLDER LOGOS. Swap the contents of each <li> for a real client logo, for example:
+<img src="/images/logos/client-name.svg" alt="Client name" height="36"> -->
+<ul class="td-logos">
+<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><circle cx="14" cy="14" r="12"></circle></svg>Client logo</li>
+<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><rect x="3" y="3" width="22" height="22" rx="5"></rect></svg>Client logo</li>
+<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><path d="M14 2 26 25H2Z"></path></svg>Client logo</li>
+<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><path d="M14 1 27 14 14 27 1 14Z"></path></svg>Client logo</li>
+<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><path d="M2 25V14a12 12 0 0 1 24 0v11Z"></path></svg>Client logo</li>
+<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><path d="M14 1 25 7.5v13L14 27 3 20.5v-13Z"></path></svg>Client logo</li>
+</ul>
 </div>
 </section>
 
@@ -163,6 +200,24 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 </section>
 
 
+<section id="work" aria-labelledby="work-h" style="background: #F3EFE7; color: #0E3B3A; margin-top: -1px">
+<div class="td-sec td-work" style="max-width: 1280px; margin: 0 auto; padding: 0 40px 112px; display: flex; flex-direction: column; gap: 40px">
+<h2 id="work-h" style="margin: 0; font-weight: 900; font-size: clamp(40px, 5vw, 68px); line-height: 1; letter-spacing: -0.03em">Our work<span style="color: #EF6E63">.</span></h2>
+<a class="td-case" href="/work/palmettos-finest">
+<span class="td-case-main">
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; line-height: 1.7; letter-spacing: 0.2em; color: #F0B034">CASE STUDY: PALMETTO’S FINEST</span>
+<strong style="font-weight: 900; font-size: clamp(38px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.03em">A 10.6x return on ad spend</strong>
+<span style="font-size: 18px; line-height: 1.55; max-width: 560px">How a rebuilt website, Google Ads and local search turned a five-figure ad budget into six-figure revenue for an Upstate SC landscaping company.</span>
+<span class="td-case-go">Read the case study →</span>
+</span>
+<span class="td-case-nums">
+<span><strong>+440%</strong>Monthly website visitors, January to October</span>
+<span><strong>+351%</strong>Google search impressions since the new site’s first full month</span>
+</span>
+</a>
+</div>
+</section>
+
 <section id="approach" aria-labelledby="approach-h">
 <div class="td-sec" style="max-width: 1280px; margin: 0 auto; padding: 112px 40px; display: flex; flex-direction: column; gap: 56px">
 <div class="td-apph" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
@@ -194,6 +249,7 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 <section id="contact" aria-labelledby="contact-h" style="background: #F0B034; color: #0E3B3A">
 <div class="td-sec" style="max-width: 1280px; margin: 0 auto; padding: 120px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
 <h2 id="contact-h" style="margin: 0; font-weight: 900; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.035em; max-width: 820px">It starts todae.</h2>
+<a class="td-btn" href="/start">Let’s talk</a>
 </div>
 </section>
 
