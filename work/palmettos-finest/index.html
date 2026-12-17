@@ -85,11 +85,16 @@ ul{list-style:none}
 .td-foot .td-logo{font-size:26px}
 .td-foot p{font-size:12px;letter-spacing:0.2em;opacity:0.8}
 .td-foot p span{white-space:nowrap}
+.td-shots{display:grid;gap:16px;margin-top:48px}
+.td-shot figcaption{margin-top:12px;font-size:12px;line-height:1.6;letter-spacing:0.12em;text-transform:uppercase;color:inherit;opacity:0.75}
+.td-ph{aspect-ratio:4/3;border:2px dashed #F0B034;border-radius:24px}
+.td-ph-wide{aspect-ratio:16/10}
 .td-desk{display:none}
 
 @media (min-width:600px){
 .td-tiles{grid-template-columns:1fr 1fr;gap:24px}
 .td-did{grid-template-columns:1fr 1fr;gap:40px}
+.td-shots{grid-template-columns:1fr 1fr;gap:24px}
 }
 @media (min-width:761px){
 .td-desk{display:inline}
@@ -112,6 +117,7 @@ ul{list-style:none}
 .td-fig{font-size:42px}
 .td-split{grid-template-columns:1fr 2fr;gap:64px}
 .td-did{grid-template-columns:repeat(3,1fr)}
+.td-shots-3{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -177,6 +183,11 @@ ul{list-style:none}
 <p>Palmetto’s Finest builds patios, outdoor kitchens, fire features and full landscapes across Greenville and the Upstate. The work was strong. The digital side wasn’t keeping up.</p>
 <p>At the start of 2026, the website drew very little traffic. There was no paid search program, and no way to tell which calls and form fills turned into jobs. Marketing was a cost, not something the team could measure.</p>
 <p>The goal was simple: bring in good leads, and prove what they’re worth in closed work.</p>
+<figure class="td-shot">
+<!-- TODO: replace with <img src="/images/..." alt="..." style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px"> -->
+<div class="td-mono td-photo td-ph td-ph-wide">Placeholder: old website, before</div>
+<figcaption class="td-mono">The old website, before the rebuild</figcaption>
+</figure>
 </div>
 </div>
 </section>
@@ -192,6 +203,18 @@ ul{list-style:none}
 <li><strong>Stayed in touch by email.</strong> Monthly email newsletters keep seasonal services in front of an email list of about 400 contacts.</li>
 <li><strong>Reported on revenue, not clicks.</strong> Each month the owner gets a report on leads, quotes, jobs won and return on ad spend, so decisions are based on what closed.</li>
 </ul>
+<div class="td-shots">
+<figure class="td-shot">
+<!-- TODO: replace with <img src="/images/..." alt="..." style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px"> -->
+<div class="td-mono td-photo td-ph td-ph-wide">Placeholder: new website on desktop and phone</div>
+<figcaption class="td-mono">The new site on palmettosfinestlandscaping.com</figcaption>
+</figure>
+<figure class="td-shot">
+<!-- TODO: replace with <img src="/images/..." alt="..." style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px"> -->
+<div class="td-mono td-photo td-ph td-ph-wide">Placeholder: Google Ads or lead tracker screenshot</div>
+<figcaption class="td-mono">Every lead tracked from first call to closed job</figcaption>
+</figure>
+</div>
 </div>
 </section>
 
@@ -214,6 +237,25 @@ ul{list-style:none}
 <li><strong>440% more website visitors.</strong> <span>Monthly visitors grew 440% from January to October as ads, the new site and local pages came online.</span></li>
 <li><strong>351% more search visibility.</strong> <span>Monthly Google search impressions grew 351% from July, the new site’s first full month, to October. The new town pages now earn more than half of the site’s search visibility.</span></li>
 </ul>
+</div>
+<div class="td-wrap td-sec td-flush">
+<div class="td-shots td-shots-3" style="margin-top:0">
+<figure class="td-shot">
+<!-- TODO: replace with <img src="/images/..." alt="..." style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px"> -->
+<div class="td-mono td-photo td-ph">Placeholder: outdoor living build with patio and fire feature</div>
+<figcaption class="td-mono">$25,270 outdoor living build</figcaption>
+</figure>
+<figure class="td-shot">
+<!-- TODO: replace with <img src="/images/..." alt="..." style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px"> -->
+<div class="td-mono td-photo td-ph">Placeholder: recent project</div>
+<figcaption class="td-mono">Recent Palmetto’s Finest project</figcaption>
+</figure>
+<figure class="td-shot">
+<!-- TODO: replace with <img src="/images/..." alt="..." style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px"> -->
+<div class="td-mono td-photo td-ph">Placeholder: yard project</div>
+<figcaption class="td-mono">$15,200 yard project, booked through the website</figcaption>
+</figure>
+</div>
 </div>
 </section>
 
