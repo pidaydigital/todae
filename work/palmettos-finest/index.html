@@ -125,15 +125,21 @@ ul{list-style:none}
 .td-did{grid-template-columns:repeat(3,1fr)}
 .td-shots-3{grid-template-columns:repeat(3,1fr)}
 }
+.td-nav{position:sticky;top:0;z-index:50;background:rgba(14,59,58,0.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.td-nav .td-head{transition:padding .2s}
+.td-nav.is-stuck{border-bottom-color:rgba(243,233,210,0.12)}
+.td-nav.is-stuck .td-head{padding-top:14px!important;padding-bottom:14px!important}
 </style>
 </head>
 <body>
 <div class="td-page">
 
+<div class="td-nav">
 <header class="td-wrap td-head">
 <a class="td-logo" href="/">todae<span>.</span></a>
 <a class="td-hbtn" href="/start">Let’s get started</a>
 </header>
+</div>
 
 <main>
 <section aria-labelledby="case-h">
@@ -291,5 +297,6 @@ ul{list-style:none}
 </footer>
 
 </div>
+<script>(()=>{const n=document.querySelector('.td-nav');const f=()=>n.classList.toggle('is-stuck',scrollY>8);addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>
