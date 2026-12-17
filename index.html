@@ -35,6 +35,11 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 .td-case-nums{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;padding:36px 56px 44px;border-top:1px solid rgba(243,233,210,0.2)}
 .td-case-nums p{margin:0;font-size:16px;line-height:1.45}
 .td-case-nums strong{display:block;margin-bottom:6px;font-weight:900;font-size:40px;line-height:1;letter-spacing:-0.03em;color:#F0B034}
+.td-ybtn,.td-ybtn:hover,.td-hbtn,.td-hbtn:hover{color:#0E3B3A}
+.td-ybtn{display:inline-block;background:#F0B034;font-weight:600;font-size:19px;line-height:1;padding:20px 32px;border-radius:999px;white-space:nowrap}
+.td-hbtn{display:inline-block;background:#F0B034;font-weight:600;font-size:16px;line-height:1;padding:13px 22px;border-radius:999px;white-space:nowrap}
+.td-ybtn:hover,.td-hbtn:hover{background:#F3E9D2}
+.td-ybtn:focus-visible,.td-hbtn:focus-visible{outline:3px solid #F3E9D2;outline-offset:4px}
 .td-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:1100px){.td-logos{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
@@ -44,7 +49,7 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 .td-sec{padding:72px 22px!important}
 .td-hero{padding:40px 22px 32px!important}
 .td-num{width:100%!important;margin-bottom:-6px}
-.td-tag{margin-left:auto!important;margin-right:-0.32em!important}
+.td-hbtn{font-size:14px;padding:11px 18px}
 .td-apph{flex-wrap:nowrap!important;gap:16px!important}
 .td-swirl{width:84px!important;height:84px!important}
 .td-work{padding-top:0!important}
@@ -62,6 +67,7 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 
 <header class="td-head" style="max-width: 1280px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
 <a href="/" style="font-weight: 900; font-size: 30px; letter-spacing: -0.03em; color: #F3E9D2">todae<span style="color: #F0B034">.</span></a>
+<a class="td-hbtn" href="/start">Let’s get started</a>
 </header>
 
 
@@ -72,7 +78,7 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 <h1 style="margin: 0; font-weight: 900; font-size: clamp(56px, 9.5vw, 148px); line-height: 0.92; letter-spacing: -0.035em; max-width: 1100px">Tomorrow’s growth starts <span style="color: #EF6E63">todae</span><span style="color: #F0B034">.</span></h1>
 <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
 <p style="margin: 0; font-size: 22px; line-height: 1.55; max-width: 520px; color: #F3E9D2">Performance marketing built on smart strategy, hard work and consistent execution. We cut through the noise, find what matters most and get to work on it.</p>
-<p class="td-tag" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; line-height: 2; letter-spacing: 0.32em; color: #F0B034; text-align: right">SMART STRATEGY.<br>HARD WORK.<br>MEANINGFUL GROWTH.</p>
+<a class="td-ybtn" href="/start">Let’s get started <span aria-hidden="true">→</span></a>
 </div>
 </div>
 <div style="padding-bottom: 48px">
@@ -256,6 +262,7 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 <p style="margin: 0; font-size: 17px; line-height: 1.55">Regular check-ins in plain English: what moved, what didn’t and what we’re changing next.</p>
 </div>
 </div>
+<div><a class="td-ybtn" href="/start">Let’s get started <span aria-hidden="true">→</span></a></div>
 </div>
 </section>
 
@@ -263,7 +270,7 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 <section id="contact" aria-labelledby="contact-h" style="background: #F0B034; color: #0E3B3A">
 <div class="td-sec" style="max-width: 1280px; margin: 0 auto; padding: 120px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
 <h2 id="contact-h" style="margin: 0; font-weight: 900; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.035em; max-width: 820px">It starts todae.</h2>
-<a class="td-btn" href="/start">Let’s talk</a>
+<a class="td-btn" href="/start">Let’s get started</a>
 </div>
 </section>
 
