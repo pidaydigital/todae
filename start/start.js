@@ -265,7 +265,7 @@ function drawInput() {
   const buildBtn = h('button', { type: 'button', class: 'sp-btn sp-build', 'data-key': 'build', disabled: !ready(), onclick: build }, 'Build my brief →');
   return h('div', { class: 'sp-card' },
     h('div', { class: 'sp-group', role: 'group', 'aria-labelledby': 'model-l' },
-      h('p', { class: 'sp-mono', id: 'model-l' }, 'FIRST, WHAT DOES A NEW CUSTOMER LOOK LIKE FOR YOU?'),
+      h('p', { class: 'sp-label', id: 'model-l' }, h('span', { class: 'sp-mono sp-step' }, '01'), 'What does a new customer look like for you?'),
       row(MODELS.map(m => {
         const on = s.model === m.id;
         return h('button', { type: 'button', class: 'sp-pill' + (on ? ' on' : ''), 'aria-pressed': String(on), 'data-key': 'm-' + m.id, onclick: () => {
@@ -275,7 +275,7 @@ function drawInput() {
         } }, on && h('span', { 'aria-hidden': 'true' }, '✓ '), m.label);
       }))),
     h('div', { class: 'sp-group sp-deeper', role: 'group', 'aria-labelledby': 'pick-l' },
-      h('p', { class: 'sp-mono', id: 'pick-l' }, 'WHAT DO YOU WANT TO MOVE? PICK ANY'),
+      h('p', { class: 'sp-label', id: 'pick-l' }, h('span', { class: 'sp-mono sp-step' }, '02'), 'What do you want to move? ', h('span', { class: 'sp-hint' }, 'Pick any.')),
       row(TOPICS.map(t => pill(t.id, label(t))), customPills('top'), otherButton('top', '+ Other')),
       otherInput('top')),
     open.length > 0 && h('div', { class: 'sp-group sp-deeper', role: 'group', 'aria-labelledby': 'deep-l', fade: 'deeper' },
@@ -283,7 +283,7 @@ function drawInput() {
       row(open.flatMap(t => subs(t).map(x => pill(x, x, true))), customPills('sub'), otherButton('sub', '+ Something else')),
       otherInput('sub')),
     h('div', { class: 'sp-words' },
-      h('label', { for: 'goal', class: 'sp-mono' }, 'ANYTHING ELSE, IN YOUR WORDS'),
+      h('label', { for: 'goal', class: 'sp-label' }, h('span', { class: 'sp-mono sp-step' }, '03'), 'Anything else? Tell us in your own words.'),
       h('textarea', { id: 'goal', rows: '3', maxlength: '4000', value: s.text, 'data-key': 'text', placeholder: 'e.g. Landscaping company in Greenville. Spring is our busy season.',
         oninput: e => { s.text = e.target.value; buildBtn.disabled = !ready(); next = new Set(); drawBrief(); seen = new Set([...seen, ...next]); } })),
     buildBtn);
