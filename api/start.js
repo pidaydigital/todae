@@ -1,7 +1,7 @@
 // Receives the contact form from /start and emails it through Resend.
 // Needs RESEND_API_KEY in this project's Vercel environment variables.
 
-const TO = 'daniel@todaedigital.com';
+const TO = ['daniel@todaedigital.com', 'kelly@todaedigital.com'];
 const FROM = 'todae digital <briefs@todaedigital.com>'; // Any address on the domain verified in Resend.
 
 const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -54,7 +54,7 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], reply_to: email, subject: 'New message from ' + name + (business ? ' at ' + business : ''), text: plain, html }),
+      body: JSON.stringify({ from: FROM, to: TO, reply_to: email, subject: 'New message from ' + name + (business ? ' at ' + business : ''), text: plain, html }),
       signal: AbortSignal.timeout(9000)
     });
     if (!r.ok) {
