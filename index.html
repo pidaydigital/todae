@@ -19,9 +19,9 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 .td-btn{display:inline-block;background:#0E3B3A;color:#F3E9D2;font-weight:600;font-size:19px;line-height:1;padding:20px 32px;border-radius:999px}
 .td-btn:focus-visible{outline:3px solid #0E3B3A;outline-offset:4px}
 .td-strip{max-width:1280px;margin:0 auto;padding:36px 40px 44px;display:flex;flex-direction:column;gap:28px}
-.td-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
-.td-logos li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-0.02em;white-space:nowrap;opacity:0.7}
-.td-logos svg{flex:none}
+.td-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px 40px}
+.td-logos li{display:flex;align-items:center}
+.td-logos img{display:block;max-width:100%;height:auto}
 .td-case{background:#0E3B3A;color:#F3E9D2;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr}
 .td-case-main{min-width:0;padding:56px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .td-case-links{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:12px}
@@ -36,7 +36,7 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 .td-hbtn:hover{background:#F3E9D2}
 .td-hbtn:focus-visible{outline:3px solid #F3E9D2;outline-offset:4px}
 .td-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:1100px){.td-logos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1100px){.td-logos{justify-content:center;gap:32px 56px}}
 @media (max-width:760px){
 .td-desk{display:none!important}
 .td-mob{display:flex!important}
@@ -49,7 +49,7 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 .td-swirl{width:84px!important;height:84px!important}
 .td-work{padding-top:0!important}
 .td-strip{padding:28px 22px 36px}
-.td-logos{grid-template-columns:1fr 1fr}
+.td-logos{display:grid;grid-template-columns:1fr 1fr;gap:32px 28px}.td-logos li{justify-content:center}.td-logos li:first-child{grid-column:1/-1}
 .td-case{grid-template-columns:1fr}
 .td-case-main{padding:32px 24px}
 .td-case-img{min-height:0;height:auto;aspect-ratio:4/3}
@@ -107,15 +107,12 @@ a{color:#F3E9D2;text-decoration:none}a:hover{color:#F0B034}
 <section aria-labelledby="clients-h" style="border-top: 1px solid rgba(243,233,210,0.2)">
 <div class="td-strip">
 <h2 id="clients-h" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; line-height: 1.7; letter-spacing: 0.32em; color: #F0B034">WHO WE WORK WITH</h2>
-<!-- TODO: PLACEHOLDER LOGOS. Swap the contents of each <li> for a real client logo, for example:
-<img src="/images/logos/client-name.svg" alt="Client name" height="36"> -->
 <ul class="td-logos">
-<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><circle cx="14" cy="14" r="12"></circle></svg>Client logo</li>
-<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><rect x="3" y="3" width="22" height="22" rx="5"></rect></svg>Client logo</li>
-<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><path d="M14 2 26 25H2Z"></path></svg>Client logo</li>
-<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><path d="M14 1 27 14 14 27 1 14Z"></path></svg>Client logo</li>
-<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><path d="M2 25V14a12 12 0 0 1 24 0v11Z"></path></svg>Client logo</li>
-<li><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="#F3E9D2"><path d="M14 1 25 7.5v13L14 27 3 20.5v-13Z"></path></svg>Client logo</li>
+<li><img src="/images/logos/redhead-hemp.png" alt="Redhead Hemp" width="84" height="84"></li>
+<li><img src="/images/logos/palmettos-finest-white.png" alt="Palmetto’s Finest Landscapes" width="194" height="42"></li>
+<li><img src="/images/logos/katalyst-white.png" alt="Katalyst Community Fund" width="199" height="30"></li>
+<li><img src="/images/logos/greenville-literacy-association-white.svg" alt="Greenville Literacy Association" width="170" height="60"></li>
+<li><img src="/images/logos/blue-bridge-development-white.svg" alt="Blue Bridge Development" width="145" height="64"></li>
 </ul>
 </div>
 </section>
