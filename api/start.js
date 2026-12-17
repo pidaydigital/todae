@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
 
   const sections = [
     ['Contact', [['Name', name || 'Not given'], ['Email', email]]],
-    ['What they want', [['Topics', topics.join(', ')], ['Going deeper', subs.join(', ')], ['Custom tags', tags.join(', ')], ['In their words', text(b.freeText, 4000)]]],
+    ['What they want', [['Business type', line(b.businessType, 80)], ['Topics', topics.join(', ')], ['Going deeper', subs.join(', ')], ['Custom tags', tags.join(', ')], ['In their words', text(b.freeText, 4000)]]],
     ['Questions and answers', answers],
     ['The plan they saw', [['', text(b.plan, 3000)]]],
     ['Where they came from', [['Page', line(b.pageUrl, 1000)], ['Referrer', line(b.referrer, 1000)], ...campaign]]

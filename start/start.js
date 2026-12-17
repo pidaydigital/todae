@@ -1,9 +1,20 @@
 (() => {
 'use strict';
+// What a new customer looks like. This shapes the topic wording, the questions and the plan.
+const MODELS = [
+  { id: 'leads', label: 'Leads and quote requests' },
+  { id: 'ecom', label: 'Online sales' },
+  { id: 'book', label: 'Bookings or appointments' },
+  { id: 'visits', label: 'In-store or foot traffic' },
+  { id: 'brand', label: 'Brand awareness' },
+  { id: 'other', label: 'Something else' }
+];
+// A label or subs list can be an object keyed by business type, with '' as the default.
 const TOPICS = [
   { id: 'found', label: 'Get found on Google and AI', kind: 'organic', subs: ['SEO', 'GEO and AI answers', 'Local search', 'Google Business Profile'] },
-  { id: 'demand', label: 'More leads from paid media', kind: 'perf', subs: ['Google Ads', 'Paid social', 'Retargeting', 'Landing pages'] },
-  { id: 'convert', label: 'Turn more visitors into customers', kind: 'web', subs: ['Conversion optimization', 'New website', 'Quote or booking form', 'Faster on phones'] },
+  { id: 'demand', label: { leads: 'More leads from paid media', ecom: 'More sales from paid media', book: 'More bookings from paid media', visits: 'More visits from paid media', brand: 'Reach more of the right people', '': 'More customers from paid media' }, kind: 'perf', subs: ['Google Ads', 'Paid social', 'Retargeting', 'Landing pages'] },
+  { id: 'shop', label: 'Sell more online', kind: 'ecom', subs: ['Google Shopping', 'Product feed', 'Meta catalog ads', 'Abandoned cart emails', 'Shopify improvements'] },
+  { id: 'convert', label: 'Turn more visitors into customers', kind: 'web', subs: { ecom: ['Conversion optimization', 'Product and checkout pages', 'New website', 'Faster on phones'], '': ['Conversion optimization', 'New website', 'Quote or booking form', 'Faster on phones'] } },
   { id: 'authority', label: 'Content and organic social', kind: 'organic', subs: ['Content strategy', 'Organic social', 'Blog content'] },
   { id: 'email', label: 'Email and retention', kind: 'email', subs: ['Welcome series', 'Win-back flow', 'Newsletter', 'Automation'] },
   { id: 'data', label: 'Smarter decisions with data and AI', kind: 'ai', subs: ['Tracking and analytics', 'Reporting', 'AI in our marketing', 'AI search visibility'] }
@@ -14,12 +25,15 @@ const QBANK = {
     { id: 'aiSeen', k: 'AI answers', q: 'When people ask ChatGPT or Google AI about what you do, do you come up?', o: ['Yes', 'Sometimes', 'No', 'Never checked'] }
   ],
   perf: [
-    { id: 'leadsNow', k: 'Leads a month', q: 'Roughly how many leads come in a month right now?', o: ['Under 10', '10–50', '50–200', '200+', 'Not sure'] },
     { id: 'adsNow', k: 'Ads today', q: 'Are you running paid media today?', o: ['Yes, in-house', 'Yes, with an agency', 'Not yet'] }
   ],
   web: [
     { id: 'platform', k: 'Current site', q: 'What’s your site built on today?', o: ['WordPress', 'Wix or Squarespace', 'Shopify', 'Custom', 'No site yet'] },
     { id: 'siteJob', k: 'Site’s main job', q: 'What should your site do best?', o: ['Get quote requests', 'Sell online', 'Book appointments', 'Build trust'] }
+  ],
+  ecom: [
+    { id: 'store', k: 'Store platform', q: 'What’s your store built on?', o: ['Shopify', 'WooCommerce', 'BigCommerce', 'Other', 'Not selling online yet'] },
+    { id: 'aov', k: 'Typical order', q: 'What’s a typical order worth?', o: ['Under $50', '$50–150', '$150–500', '$500+'] }
   ],
   email: [
     { id: 'listSize', k: 'List size', q: 'How big is your email list?', o: ['Under 1k', '1k–10k', '10k–50k', '50k+'] },
@@ -30,8 +44,24 @@ const QBANK = {
     { id: 'aiUse', k: 'AI today', q: 'How are you using AI in your marketing right now?', o: ['Not yet', 'Experimenting', 'Part of our workflow'] }
   ]
 };
+// Asked of everyone, worded for their business type. Their ids include the type, so a switch never keeps an answer from the wrong list.
+const VOLUME = {
+  leads: { k: 'Leads a month', q: 'Roughly how many leads come in a month right now?', o: ['Under 10', '10–50', '50–200', '200+', 'Not sure'] },
+  ecom: { k: 'Online sales a month', q: 'Roughly how much do you sell online in a month?', o: ['Under $10k', '$10–50k', '$50–250k', '$250k+', 'Not sure'] },
+  book: { k: 'Bookings a month', q: 'Roughly how many new bookings come in a month?', o: ['Under 20', '20–100', '100–500', '500+', 'Not sure'] },
+  visits: { k: 'Tracking visits', q: 'How do you know where new customers come from today?', o: ['We ask them', 'Offers or promo codes', 'Google Business Profile', 'We don’t really know'] },
+  brand: { k: 'Audience', q: 'Who are you most trying to reach?', o: ['Local consumers', 'Consumers nationwide', 'Other businesses', 'A specific niche'] },
+  '': { k: 'New customers a month', q: 'Roughly how many new customers come in a month?', o: ['Under 10', '10–50', '50–200', '200+', 'Not sure'] }
+};
+const WINS = {
+  leads: ['More leads', 'More closed jobs', 'Showing up in search', 'Clear reporting'],
+  ecom: ['More sales', 'Better return on ad spend', 'More repeat buyers', 'Clear reporting'],
+  book: ['A fuller calendar', 'More new customers', 'Showing up in search', 'Clear reporting'],
+  visits: ['More visits', 'Showing up locally', 'More repeat customers', 'Clear reporting'],
+  brand: ['More reach', 'A stronger brand', 'More engagement', 'Clear reporting'],
+  '': ['More customers', 'More revenue', 'Showing up in search', 'Clear reporting']
+};
 const ALWAYS = [
-  { id: 'win', k: 'Success in 90 days', q: 'What would make the next 90 days a win?', o: ['More leads', 'More revenue', 'Showing up in search', 'Clear reporting'] },
   { id: 'budget', k: 'Budget', q: 'What’s a comfortable monthly marketing budget?', o: ['Under $2k', '$2–5k', '$5–10k', '$10k+', 'Not sure yet'] },
   { id: 'timeline', k: 'Start', q: 'When do you want to get moving?', o: ['ASAP', 'This month', 'This quarter', 'Just exploring'] }
 ];
@@ -39,6 +69,7 @@ const RULES = [
   [/\b(seo|geo|organic|rank|ranking|google business|content|blog)\b/, 'Organic and SEO', 'organic'],
   [/\b(chatgpt|gemini|perplexity|ai search|ai answers)\b/, 'AI search visibility', 'organic'],
   [/\b(ads?|ppc|paid|meta|facebook|instagram|leads?|quotes?|traffic)\b/, 'Paid media', 'perf'],
+  [/\b(e-?commerce|online store|online sales|sell online|products?|cart|checkout|woocommerce|shopping|roas)\b/, 'E-commerce', 'ecom'],
   [/\b(email|newsletter|klaviyo|mailchimp|nurture|retention)\b/, 'Email and retention', 'email'],
   [/\b(site|website|landing|conversion|cro|shopify|wordpress)\b/, 'Conversion and website', 'web'],
   [/\b(ai|automation|analytics|tracking|reporting|data|dashboard)\b/, 'Data and AI', 'ai'],
@@ -58,8 +89,8 @@ const ATTRIBUTION = (() => {
 const PAGE_URL = location.href;
 const REFERRER = document.referrer;
 
-const WHY = { organic: 'BECAUSE YOU PICKED SEARCH', perf: 'BECAUSE YOU PICKED PAID MEDIA', web: 'BECAUSE YOU PICKED CONVERSION', email: 'BECAUSE YOU PICKED EMAIL', ai: 'BECAUSE YOU PICKED DATA AND AI' };
-const fresh = () => ({ text: '', picked: {}, custom: [], otherOpen: null, otherText: '', stage: 'input', q: 0, answers: {}, name: '', email: '', emailError: '', sendError: '', sending: false });
+const WHY = { organic: 'BECAUSE YOU PICKED SEARCH', perf: 'BECAUSE YOU PICKED PAID MEDIA', ecom: 'BECAUSE YOU SELL ONLINE', web: 'BECAUSE YOU PICKED CONVERSION', email: 'BECAUSE YOU PICKED EMAIL', ai: 'BECAUSE YOU PICKED DATA AND AI' };
+const fresh = () => ({ model: '', text: '', picked: {}, custom: [], otherOpen: null, otherText: '', stage: 'input', q: 0, answers: {}, name: '', email: '', emailError: '', sendError: '', sending: false });
 let s = fresh();
 let timer, began = false;
 
@@ -67,11 +98,18 @@ const track = (event, data) => { if (Array.isArray(window.dataLayer) || (window.
 
 /* ---------- What the answers add up to ---------- */
 
+const pickBy = v => (v && typeof v === 'object' && !Array.isArray(v) ? (v[s.model] || v['']) : v);
+const label = t => pickBy(t.label);
+const subs = t => pickBy(t.subs);
+const modelKey = () => (s.model && s.model !== 'other' ? s.model : '');
+const modelLabel = () => (MODELS.find(m => m.id === s.model) || {}).label || '';
+
 function kinds() {
   const ks = [];
-  TOPICS.forEach(t => { if (s.picked[t.id] || t.subs.some(x => s.picked[x])) ks.push(t.kind); });
+  TOPICS.forEach(t => { if (s.picked[t.id] || subs(t).some(x => s.picked[x])) ks.push(t.kind); });
   const blob = s.text.toLowerCase() + ' ' + s.custom.map(c => c.label.toLowerCase()).join(' ');
   RULES.forEach(r => { if (r[0].test(blob)) ks.push(r[2]); });
+  if (s.model === 'ecom') ks.push('ecom');
   return ks.filter((k, i) => k !== 'x' && ks.indexOf(k) === i);
 }
 
@@ -83,12 +121,18 @@ function questions() {
     qs.push({ id: 'c2_' + c.label, event: 'custom_tried', k: c.label + ' before', why: 'BECAUSE YOU ADDED THIS', q: 'Have you tried “' + c.label + '” before?', o: ['Yes, it worked', 'Yes, it didn’t', 'Never tried it'] });
   });
   kinds().forEach(k => { qs = qs.concat((QBANK[k] || []).map(q => Object.assign({ why: WHY[k] }, q))); });
-  return qs.slice(0, 5).concat(ALWAYS.map(q => Object.assign({ why: 'ALMOST THERE' }, q)));
+  if (qs.some(q => q.id === 'store')) qs = qs.filter(q => q.id !== 'platform'); // Same question, asked the store way.
+  const m = modelKey(), why = s.model ? 'BECAUSE OF HOW YOU GET CUSTOMERS' : 'ALMOST THERE';
+  const own = [
+    Object.assign({ id: 'vol_' + (m || 'any'), event: 'volume', why }, VOLUME[m]),
+    { id: 'win_' + (m || 'any'), event: 'win', why, k: 'Success in 90 days', q: 'What would make the next 90 days a win?', o: WINS[m] }
+  ];
+  return qs.slice(0, 4).concat(own, ALWAYS.map(q => Object.assign({ why: 'ALMOST THERE' }, q)));
 }
 
 function chips() {
   const labels = [];
-  TOPICS.forEach(t => { if (s.picked[t.id]) labels.push(t.label); t.subs.forEach(x => { if (s.picked[x]) labels.push(x); }); });
+  TOPICS.forEach(t => { if (s.picked[t.id]) { labels.push(label(t)); subs(t).forEach(x => { if (s.picked[x]) labels.push(x); }); } });
   s.custom.forEach(c => labels.push(c.label));
   RULES.forEach(r => { if (r[0].test(s.text.toLowerCase())) labels.push(r[1]); });
   return labels.filter((l, i) => labels.indexOf(l) === i);
@@ -99,16 +143,18 @@ const ready = () => chips().length > 0 || s.text.trim().length > 3;
 function goal() {
   const t = s.text.trim();
   if (t) return t.length > 140 ? t.slice(0, 137) + '…' : t;
-  const top = TOPICS.filter(x => s.picked[x.id]).map(x => x.label.toLowerCase()).concat(s.custom.map(c => c.label.toLowerCase()));
-  return top.length ? 'Help with ' + top.join(', ') + '.' : 'Waiting for you…';
+  const top = TOPICS.filter(x => s.picked[x.id]).map(x => label(x).toLowerCase()).concat(s.custom.map(c => c.label.toLowerCase()));
+  return top.length ? 'Priorities: ' + top.join(', ') + '.' : 'Waiting for you…';
 }
 
 function plan() {
   const ks = kinds(), cs = chips();
-  const first = ks.includes('organic') ? 'an SEO and AI visibility audit with quick wins' : ks.includes('perf') ? 'your first paid campaign' : ks.includes('web') ? 'a conversion plan for your key pages' : ks.includes('email') ? 'your first email flow' : ks.includes('ai') ? 'clean tracking and a simple dashboard' : 'the first opportunity we find';
+  const win = s.answers['win_' + (modelKey() || 'any')];
+  const paid = { ecom: 'your first Shopping and paid social campaigns', book: 'your first booking campaign', visits: 'your first local campaign', brand: 'your first awareness campaign' }[s.model] || 'your first paid campaign';
+  const first = ks.includes('ecom') ? 'your Google Shopping setup and product feed' : ks.includes('organic') ? 'an SEO and AI visibility audit with quick wins' : ks.includes('perf') ? paid : ks.includes('web') ? 'a conversion plan for your key pages' : ks.includes('email') ? 'your first email flow' : ks.includes('ai') ? 'clean tracking and a simple dashboard' : 'the first opportunity we find';
   return [
     { when: 'WEEK 1', title: 'Listen', body: 'A call and a look at what you have today' + (cs.length ? ': ' + cs.slice(0, 3).map(c => c.toLowerCase()).join(', ') : '') + '.' },
-    { when: 'WEEK 2', title: 'Focus', body: 'Clear recommendations: the goal' + (s.answers.win ? ' (' + s.answers.win.toLowerCase() + ')' : '') + ', the numbers that matter and where to start.' },
+    { when: 'WEEK 2', title: 'Focus', body: 'Clear recommendations: the goal' + (win ? ' (' + win.toLowerCase() + ')' : '') + ', the numbers that matter and where to start.' },
     { when: 'WEEK 3+', title: 'Execute', body: 'We get to work on ' + first + ', then keep improving from the data.' }
   ];
 }
@@ -117,9 +163,10 @@ function payload(honeypot) {
   return {
     name: s.name.trim(),
     email: s.email.trim(),
+    businessType: modelLabel(),
     freeText: s.text.trim(),
-    topics: TOPICS.filter(t => s.picked[t.id]).map(t => t.label),
-    subOptions: TOPICS.flatMap(t => t.subs.filter(x => s.picked[x])),
+    topics: TOPICS.filter(t => s.picked[t.id]).map(label),
+    subOptions: TOPICS.filter(t => s.picked[t.id]).flatMap(t => subs(t).filter(x => s.picked[x])),
     customTags: s.custom.map(c => c.label),
     questions: questions().map(q => ({ id: q.id, question: q.q, answer: s.answers[q.id] || null })),
     plan: plan().map(p => p.when + ': ' + p.title + '. ' + p.body).join('\n'),
@@ -179,7 +226,7 @@ function toggle(id) {
   const topic = TOPICS.find(t => t.id === id);
   if (s.picked[id]) {
     delete s.picked[id];
-    if (topic) topic.subs.forEach(x => delete s.picked[x]); // Its sub-options are hidden now, so drop them too.
+    if (topic) subs(topic).forEach(x => delete s.picked[x]); // Its sub-options are hidden now, so drop them too.
   } else {
     s.picked[id] = true;
     if (topic && !began) { began = true; track('start_project_begin'); }
@@ -217,13 +264,23 @@ function drawInput() {
   }
   const buildBtn = h('button', { type: 'button', class: 'sp-btn sp-build', 'data-key': 'build', disabled: !ready(), onclick: build }, 'Build my brief →');
   return h('div', { class: 'sp-card' },
-    h('div', { class: 'sp-group', role: 'group', 'aria-labelledby': 'pick-l' },
+    h('div', { class: 'sp-group', role: 'group', 'aria-labelledby': 'model-l' },
+      h('p', { class: 'sp-mono', id: 'model-l' }, 'FIRST, WHAT DOES A NEW CUSTOMER LOOK LIKE FOR YOU?'),
+      row(MODELS.map(m => {
+        const on = s.model === m.id;
+        return h('button', { type: 'button', class: 'sp-pill' + (on ? ' on' : ''), 'aria-pressed': String(on), 'data-key': 'm-' + m.id, onclick: () => {
+          s.model = on ? '' : m.id;
+          if (!on) track('start_project_business_type', { business_type: m.id });
+          draw();
+        } }, on && h('span', { 'aria-hidden': 'true' }, '✓ '), m.label);
+      }))),
+    h('div', { class: 'sp-group sp-deeper', role: 'group', 'aria-labelledby': 'pick-l' },
       h('p', { class: 'sp-mono', id: 'pick-l' }, 'WHAT DO YOU WANT TO MOVE? PICK ANY'),
-      row(TOPICS.map(t => pill(t.id, t.label)), customPills('top'), otherButton('top', '+ Other')),
+      row(TOPICS.map(t => pill(t.id, label(t))), customPills('top'), otherButton('top', '+ Other')),
       otherInput('top')),
     open.length > 0 && h('div', { class: 'sp-group sp-deeper', role: 'group', 'aria-labelledby': 'deep-l', fade: 'deeper' },
       h('p', { class: 'sp-mono sp-amber', id: 'deep-l' }, 'GOING DEEPER'),
-      row(open.flatMap(t => t.subs.map(x => pill(x, x, true))), customPills('sub'), otherButton('sub', '+ Something else')),
+      row(open.flatMap(t => subs(t).map(x => pill(x, x, true))), customPills('sub'), otherButton('sub', '+ Something else')),
       otherInput('sub')),
     h('div', { class: 'sp-words' },
       h('label', { for: 'goal', class: 'sp-mono' }, 'ANYTHING ELSE, IN YOUR WORDS'),
@@ -263,7 +320,7 @@ function drawQuestion() {
       } }, o);
     })),
     h('div', { class: 'sp-between' },
-      h('button', { type: 'button', class: 'sp-text sp-mono', onclick: () => { clearTimeout(timer); if (s.q === 0) toStage('input', 'p-' + TOPICS[0].id); else go(s.q - 1); } }, '← BACK'),
+      h('button', { type: 'button', class: 'sp-text sp-mono', onclick: () => { clearTimeout(timer); if (s.q === 0) toStage('input', 'm-' + MODELS[0].id); else go(s.q - 1); } }, '← BACK'),
       h('button', { type: 'button', class: 'sp-text sp-mono', onclick: () => go(s.q + 1) }, 'SKIP →')));
 }
 
@@ -312,7 +369,7 @@ function drawSent() {
     mono('p', 'BRIEF SENT'),
     h('h2', { tabindex: '-1', 'data-key': 'sent' }, 'Got it, ' + (s.name.trim().split(/\s+/)[0] || 'thanks'), h('span', {}, '.')),
     h('p', {}, 'Your brief is with us. We’ll read it properly and come back with clear next steps. No sales script.'),
-    h('button', { type: 'button', class: 'sp-again', onclick: () => { clearTimeout(timer); s = fresh(); began = false; toStage('input', 'p-' + TOPICS[0].id); } }, 'Start another'));
+    h('button', { type: 'button', class: 'sp-again', onclick: () => { clearTimeout(timer); s = fresh(); began = false; toStage('input', 'm-' + MODELS[0].id); } }, 'Start another'));
 }
 
 function drawBrief() {
@@ -322,6 +379,8 @@ function drawBrief() {
   document.getElementById('status').textContent = { input: ready() ? 'LISTENING' : 'READY', thinking: 'THINKING', questions: 'LEARNING', contact: 'DRAFT READY', sent: 'SENT' }[s.stage];
   brief.replaceChildren(...[
     h('div', { class: 'sp-part' }, mono('h2', 'THE GOAL'), h('p', { class: 'sp-goal' }, goal())),
+    s.model && h('div', { class: 'sp-part sp-list' }, mono('h2', 'HOW YOU GET CUSTOMERS'),
+      h('div', { class: 'sp-fact', fade: 'model-' + s.model }, h('span', {}, 'Business type'), h('strong', {}, modelLabel()))),
     h('div', { class: 'sp-part' }, mono('h2', 'WHAT WE’RE HEARING'),
       row(cs.length ? cs.map(c => h('span', { class: 'sp-chip', fade: 'chip-' + c }, c)) : h('span', { class: 'sp-none' }, 'Tap a topic or start typing.'))),
     facts.length > 0 && h('div', { class: 'sp-part sp-list' }, mono('h2', 'WHAT WE KNOW'),
